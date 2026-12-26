@@ -1,47 +1,48 @@
-# Chronicle para Ashita v4
+# Chronicle for Ashita v4
 
-Port do [Chronicle 2.3.5](https://github.com/jintawk/ffxi-chronicle), de Jintawk (BSD 3-Clause, ver `LICENSE`), do Windower
-para o Ashita v4: quests, missões e Records of Eminence, com os walkthroughs da BG-wiki, nas janelas do próprio jogo.
+A port of [Chronicle 2.3.5](https://github.com/jintawk/ffxi-chronicle) by Jintawk (BSD 3-Clause, see `LICENSE`) from Windower
+to Ashita v4: quests, missions and Records of Eminence, with BG-wiki's walkthroughs, in the game's own windows.
 
-## Instalação
+## Install
 
-1. Baixe o `chronicle-ashita4-….zip` da [última release](https://github.com/corneliaXi/ffxi-chronicle-ashita4/releases/latest)
-   e extraia a pasta `chronicle` em `Ashita/addons/`, de modo que exista `Ashita/addons/chronicle/chronicle.lua`.
-2. No jogo: `/addon load chronicle`
-3. Troque de área uma vez: é quando o servidor envia o log de quests.
+1. Download `chronicle-ashita4-….zip` from the [latest release](https://github.com/corneliaXi/ffxi-chronicle-ashita4/releases/latest)
+   and extract the `chronicle` folder into `Ashita/addons/`, so that `Ashita/addons/chronicle/chronicle.lua` exists.
+2. In game: `/addon load chronicle`
+3. Zone once. That is when the server sends your quest log.
 
-`/cr` mostra ou esconde a janela, `/cr help` lista os comandos. São os do original, com `/cr` no lugar de `//cr`.
+`/cr` shows or hides the window, and `/cr help` lists the commands. They are the original's, with `/cr` instead of `//cr`.
 
-## Onde ficam os seus dados
+## Where your data is kept
 
-`Ashita/config/addons/chronicle/`: configurações por personagem, posição da janela e progresso. Atualizar a pasta do addon não
-apaga nada disso. As imagens baixadas da BG-wiki ficam em `addons/chronicle/data/pics/`.
+`Ashita/config/addons/chronicle/` holds the settings for each character, the window's position and your progress. Updating the
+addon folder does not touch any of it. Pictures downloaded from BG-wiki are kept in `addons/chronicle/data/pics/`.
 
-## O que foi mudado
+## What was changed
 
-| Arquivo | O quê |
+| File | What |
 |---|---|
-| `chronicle.lua`, `ashita/` | Novos: a API do Windower que o addon usa, feita sobre a do Ashita |
-| `libs/LuaCore.dll` | Nova, código em `ashita/src/`: a `_chronicle.dll` procura as funções do Lua numa DLL com esse nome, e o Ashita não as exporta |
-| `core/main.lua` | O `chronicle.lua` original; só textos (`//cr` virou `/cr`) |
-| `core/nui.lua`, `ui/screens/settings.lua` | Uma linha cada: a escala do mouse e um texto |
-| `test/` | Os testes carregam `core/main.lua` e acompanham as mudanças acima |
+| `chronicle.lua`, `ashita/` | New: the Windower API the addon uses, built on Ashita's |
+| `libs/LuaCore.dll` | New, source in `ashita/src/`: `_chronicle.dll` looks for the Lua functions in a DLL of this name, and Ashita does not export them |
+| `core/main.lua` | The original `chronicle.lua`; only messages changed (`//cr` became `/cr`) |
+| `core/nui.lua`, `ui/screens/settings.lua` | One line each: the mouse scale and a message |
+| `test/` | The tests load `core/main.lua` and follow the changes above |
 
-O resto, inclusive `libs/_chronicle.dll`, é o original sem alteração.
+Everything else, `libs/_chronicle.dll` included, is the original, unchanged.
 
-## Se algo não funcionar
+## If something does not work
 
-`/cr status` diz se o desenho, o teclado e o controle foram encontrados no jogo, e o motivo quando não. Erros aparecem uma vez
-no chat e completos no console do Ashita. Não relate problemas deste port no repositório original: o autor não o fez.
+`/cr status` says whether the drawing, the keyboard and the controller were found in the game, and why if not. Errors are shown
+once in chat and in full in Ashita's console. Please do not report problems with this port to the original repository: its author
+did not make it.
 
-## Créditos e licença
+## Credits and licence
 
-- **Chronicle:** de [Jintawk](https://github.com/jintawk/ffxi-chronicle), BSD 3-Clause. O port segue a mesma licença, em `LICENSE`.
-- **Desenho na tela:** [nui](https://github.com/jintawk/nui), também de Jintawk, BSD 3-Clause, dentro da `libs/_chronicle.dll`. O
-  código dessa DLL está em `plugin/`.
-- **Textos e imagens dos walkthroughs:** dos colaboradores da [BG-wiki](https://www.bg-wiki.com). As imagens não vêm no
-  repositório: cada página baixa as suas na primeira vez que as mostra.
-- **`certs/cacert.pem`:** lista de certificados da Mozilla, extraída pelo [projeto curl](https://curl.se/docs/caextract.html),
+- **Chronicle:** by [Jintawk](https://github.com/jintawk/ffxi-chronicle), BSD 3-Clause. The port is under the same licence, in `LICENSE`.
+- **Drawing:** [nui](https://github.com/jintawk/nui), also by Jintawk, BSD 3-Clause, built into `libs/_chronicle.dll`. The source of
+  that DLL is in `plugin/`.
+- **Walkthrough text and pictures:** by the contributors of [BG-wiki](https://www.bg-wiki.com). The pictures are not in the
+  repository: each page downloads its own the first time it shows them.
+- **`certs/cacert.pem`:** Mozilla's list of certificates, extracted by the [curl project](https://curl.se/docs/caextract.html),
   Mozilla Public License 2.0.
 
-Final Fantasy XI é marca da Square Enix. Este projeto não é afiliado à Square Enix nem endossado por ela.
+Final Fantasy XI is a trademark of Square Enix. This project is not affiliated with or endorsed by Square Enix.
