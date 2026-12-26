@@ -604,7 +604,7 @@ do
     local lines = #env.chat
     env.cmd('nav', 'status')
     local said = table.concat(env.chat, '\n', lines + 1)
-    check('HOOK-15: and the status says why', said:find('keys kept by keyboard_blockinput', 1, true) ~= nil
+    check('HOOK-15: and the status says why', said:find('keys kept by blocking the whole keyboard', 1, true) ~= nil
         and said:find('were not found (fake)', 1, true) ~= nil, said)
     check('HOOK-15: tried once, not every frame', env.N.key_starts == 1, env.N.key_starts)
 end

@@ -1,5 +1,5 @@
 --[[
-    test/harness.lua - loads the real chronicle.lua in stock Lua 5.1 with a fake Windower (events,
+    test/harness.lua - loads the real core/main.lua in stock Lua 5.1 with a fake Windower (events,
     config library, packets, coroutine.schedule) and either a recording fake of _chronicle.dll or the
     real DLL. Used by test_screens.lua and the screen renderer.
 
@@ -235,7 +235,7 @@ function H.load(opts)
 
     CHRONICLE_TEST = {}
     local saved_path = package.path
-    local chunk = assert(loadfile(here .. 'chronicle.lua'))
+    local chunk = assert(loadfile(here .. 'core/main.lua'))
     chunk()
     package.path = saved_path
     if opts.native == 'real' then env.N = require('_chronicle') end

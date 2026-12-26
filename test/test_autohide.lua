@@ -408,7 +408,7 @@ do
     env.cmd('help')
     local listed = false
     for i = h + 1, #env.chat do
-        if env.chat[i]:find('//cr autohide [on | off]', 1, true) and env.chat[i]:find('hides the window', 1, true) then listed = true end
+        if env.chat[i]:find('/cr autohide [on | off]', 1, true) and env.chat[i]:find('hides the window', 1, true) then listed = true end
     end
     check('HIDE-11: help names it', listed)
 end

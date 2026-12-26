@@ -105,7 +105,8 @@ function nui.apply()
     -- mouse px are UI px, Lua units are window px / f, so one mouse px is uiscale / f Lua units.
     -- Read here and not per event: the UI scale is fixed for the session, and the mouse event runs
     -- on the worker thread the game waits behind.
-    v.mf = (nui.uiscale() or 1) / f
+    -- Ashita: its mouse event is already in window px, so the UI scale has no part in it
+    v.mf = 1 / f
     if nui.N then
         local w, h = nui.screen_px()
         nui.N.screen(w, h, v.auto, f)

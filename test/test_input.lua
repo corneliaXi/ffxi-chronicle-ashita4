@@ -202,7 +202,7 @@ do
     local ok, env = pcall(H.load, {settings = {visible_on_load = false, size = 2}, config_error = 'XML error: unexpected end', config_errors = 1})
     check('LIFE-6: the addon loads', ok, env)
     if ok then
-        check('LIFE-6: said so', chat_has(env, 'settings.xml unreadable'))
+        check('LIFE-6: said so', chat_has(env, 'data/settings unreadable'))
         check('LIFE-6: defaults in use', env.app.settings.size == 1.0 and env.app.settings.visible_on_load == true)
         env.cmd('autoshow')
         check('LIFE-6: nothing saved', env.saves == 0, env.saves)
@@ -294,7 +294,7 @@ do
     check('ASSETS: a missing piece is said', chat_has(env, 'drawing without some of the game art'))
     check('ASSETS: the file is named', chat_has(env, '19.DAT'))
     check('ASSETS: the reason is named', chat_has(env, '256x256 not 128x128'))
-    check('ASSETS: where to report is named', chat_has(env, 'ffxi-chronicle/issues'))
+    check('ASSETS: what the line tells is said', chat_has(env, 'that line names the game file'))
     local n = 0
     for _, l in ipairs(env.chat) do if l:find('drawing without', 1, true) then n = n + 1 end end
     env.cmd('hide') env.cmd('show')
@@ -323,17 +323,17 @@ do
     local n = package.loaded['core/nui']
     check('SCALE: the UI scale comes from Windower', n and n.uiscale() and math.abs(n.uiscale() - s) < 1e-9,
         n and tostring(n.uiscale()))
-    check('SCALE: one mouse px is uiscale Lua units', math.abs((n.view.mf or 0) - s) < 1e-9, n.view.mf)
+    -- Ashita's mouse event is already in window px, so in this port the UI scale has no part in it
+    check('SCALE: one mouse px is one window px', math.abs((n.view.mf or 0) - 1) < 1e-9, n.view.mf)
 
-    -- the cursor is physically 20 px inside the window; Windower reports that point divided by the UI scale
+    -- the cursor is 20 px inside the window, and Ashita reports that point as it is
     check('SCALE: the window is far enough from the corner for this check', win.x > 40 and win.y > 40, win.x .. ',' .. win.y)
     local lx, ly = win.x + 20, win.y + 20
-    check('SCALE: a press over the window is consumed', env.fire('mouse', 1, lx / s, ly / s, 0, false) == true)
-    env.fire('mouse', 2, lx / s, ly / s, 0, false)
+    check('SCALE: a press over the window is consumed', env.fire('mouse', 1, lx, ly, 0, false) == true)
+    env.fire('mouse', 2, lx, ly, 0, false)
 
-    -- the bug itself: without the conversion the window looks for that click at lx / s, which is off its left edge
-    n.view.mf = 1
-    check('SCALE: 2.1.0 looked up and left, and missed', env.fire('mouse', 1, lx / s, ly / s, 0, false) == nil)
+    -- a point divided by the UI scale, as Windower would report it, is off the window's left edge
+    check('SCALE: a point in Windower\'s UI px misses', env.fire('mouse', 1, lx / s, ly / s, 0, false) == nil)
     env.fire('mouse', 2, lx / s, ly / s, 0, false)
 end
 do

@@ -89,7 +89,7 @@ function S.content(b, ctx)
         end
     end
     y = y + 12
-    b:text(10, y, C.faint, 'Right-click: back.  //' .. (app.short or 'cr') .. ' help: commands.')
+    b:text(10, y, C.faint, 'Right-click: back.  /' .. (app.short or 'cr') .. ' help: commands.')
     return y + 30
 end
 
