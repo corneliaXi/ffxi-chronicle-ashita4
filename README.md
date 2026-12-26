@@ -5,8 +5,8 @@ para o Ashita v4: quests, missões e Records of Eminence, com os walkthroughs da
 
 ## Instalação
 
-1. Baixe este repositório (**Code > Download ZIP**), extraia e renomeie a pasta para `chronicle`, exatamente assim.
-   Copie-a para `Ashita/addons/`, de modo que exista `Ashita/addons/chronicle/chronicle.lua`.
+1. Baixe o `chronicle-ashita4-….zip` da [última release](https://github.com/corneliaXi/ffxi-chronicle-ashita4/releases/latest)
+   e extraia a pasta `chronicle` em `Ashita/addons/`, de modo que exista `Ashita/addons/chronicle/chronicle.lua`.
 2. No jogo: `/addon load chronicle`
 3. Troque de área uma vez: é quando o servidor envia o log de quests.
 
